@@ -51,6 +51,7 @@ dependencies = [
     "isort >= 5",
     "semantic_version",
     "setuptools",
+    "tomli; python_version < '3.11'",
     "twine >= 5.0.0",  # min. needed to support Python 3.13
     "wheel >= 0.46.2",
     # for pyproject.toml projects (i.e. without a `setup.py`)
