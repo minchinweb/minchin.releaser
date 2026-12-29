@@ -758,6 +758,7 @@ requires-dist = [
     { name = "requests", specifier = ">=2.33.0" },
     { name = "semantic-version" },
     { name = "setuptools" },
+    { name = "tomli", marker = "python_full_version < '3.11'" },
     { name = "twine", specifier = ">=5.0.0" },
     { name = "urllib3", specifier = ">=2.8.0" },
     { name = "wheel", specifier = ">=0.46.2" },

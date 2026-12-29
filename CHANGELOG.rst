@@ -1,6 +1,7 @@
 Changelog
 =========
 
+- :feature:`42` prefer Ruff for sorting imports when the project configures it.
 - :release:`0.10.0 <2026-10-21>`
 - :feature:`-` use ``minchin.tasks`` for common development-related tasks.
 - :support:`-` move from ``pip-tools`` to ``uv`` for dependency management.

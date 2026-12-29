@@ -164,6 +164,18 @@ extra_packages
 
 (vendorize keys are not listed here.)
 
+Import sorting
+""""""""""""""
+
+If the project root (``here``) contains ``ruff.toml``, ``.ruff.toml``, or a
+``[tool.ruff]`` section in ``pyproject.toml``, the release task uses Ruff
+to sort imports (rule ``I001``) in the source and test directories. Install
+``ruff`` on your PATH for these projects. The task stops if Ruff is missing
+or fails, so a second sorter cannot undo your configuration.
+
+Other projects continue to use isort. Pass ``--skip-isort`` to skip import
+sorting with either tool.
+
 Step 4. Set up Invoke command shell (Windows).
 """"""""""""""""""""""""""""""""""""""""""""""
 

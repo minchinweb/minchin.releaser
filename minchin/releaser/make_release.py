@@ -11,7 +11,6 @@ import colorama
 import git  # packaged as 'gitpython'
 import invoke
 from invoke import task
-import isort
 import semantic_version
 from semantic_version import Version
 
@@ -31,6 +30,7 @@ from .constants import (
     WARNING_COLOR,
     __version__,
 )
+from .imports import sort_imports
 from .util import check_configuration, check_existence
 from .vendorize import vendorize
 
@@ -551,7 +551,7 @@ def check_local_install(ctx, version, ext, server="local"):
         "bump": "What level to bump the version by. Setting this "
         "overrides the value set in your configuration. "
         f"Valid bump levels are {VALID_BUMPS_STR}.",
-        "skip-isort": "Skip applying isort to your files.",
+        "skip-isort": "Skip sorting imports with Ruff or isort.",
         "skip-local": "Skip testing by installing from local build " "distribution.",
         "skip-test": "Skip testing by uploading and installing to test " "PyPI server.",
         "skip-pypi": "Skip testing by uploading and installing to (the "
@@ -645,13 +645,7 @@ def make_release(
 
     text.subtitle("Sort Import Statements")
     if not skip_isort:
-        for f in Path(ctx.releaser.source).resolve().glob("**/*.py"):
-            isort.file(f)
-            print(".", end="")
-        if ctx.releaser.test is not None:
-            for f in Path(ctx.releaser.test).resolve().glob("**/*.py"):
-                isort.file(f)
-                print(".", end="")
+        sort_imports(here, ctx.releaser.source, ctx.releaser.test)
         print(" Done!")
     else:
         print("[{}WARN{}] Skipped!".format(WARNING_COLOR, RESET_COLOR))  # noqa: UP032
